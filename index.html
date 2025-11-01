@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<title>Kavuşmamız Yükleniyor 💙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --xp-blue: #0a4aa3;
+    --xp-blue-dark: #072f6d;
+    --fill: #001f6b;
+    --empty: #ffffff;
+  }
+  body {
+    background: #5f001d;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    font-family: "Tahoma", sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+
+  body::before,
+  body::after {
+    content: "❤";
+    position: fixed;
+    font-size: 420px;
+    color: rgba(242, 242, 242, 0.08);
+    pointer-events: none;
+  }
+  body::before { top: -100px; left: -60px; }
+  body::after  { bottom: -120px; right: -40px; }
+
+  .heart-top-right, .heart-bottom-left {
+    position: fixed;
+    font-size: 420px;
+    color: rgba(242, 242, 242, 0.08);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .heart-top-right { top: -80px; right: -60px; }
+  .heart-bottom-left { bottom: -100px; left: -40px; }
+
+  .window {
+    width: min(1180px, 96vw);
+    background: #eaeaea;
+    border: 3px solid var(--xp-blue);
+    border-radius: 14px;
+    box-shadow: 0 0 14px rgba(0,0,0,.08);
+    position: relative;
+    z-index: 1;
+  }
+  .titlebar {
+    background: linear-gradient(90deg, var(--xp-blue), var(--xp-blue-dark));
+    color: #fff;
+    padding: 6px 14px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 11px 11px 0 0;
+    font-size: 14px;
+  }
+  .content {
+    padding: 16px 18px 12px;
+  }
+  .content h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    color: #001f6b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .heart {
+    color: #e63946;
+  }
+
+  .bar-shell {
+    background: #fff;
+    border: 2px solid #001f6b33;
+    border-radius: 7px;
+    height: 40px;
+    display: grid;
+    align-items: center;
+    gap: 3px;
+    padding: 4px 6px;
+    overflow: hidden;
+  }
+  .bar-block {
+    height: 26px;
+    background: var(--empty);
+    border: 1px solid #001f6b26;
+    border-radius: 3px;
+  }
+  .bar-block.filled {
+    background: var(--fill);
+    box-shadow: 0 0 5px rgba(0,31,107,.6) inset;
+  }
+
+  .bottom {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .countdown {
+    font-size: 15px;
+    color: #000;
+  }
+  .romantic {
+    font-size: 13px;
+    color: #001f6b;
+  }
+
+  .love-text {
+    margin-top: 10px;
+    font-family: "Cinzel", serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #5f001d; /* bordo */
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  @media (max-width: 700px) {
+    body {
+      justify-content: flex-start;
+      padding: 22px 0 40px;
+    }
+    body::before, body::after {
+      font-size: 240px;
+      opacity: 0.09;
+    }
+    .heart-top-right, .heart-bottom-left {
+      display: none;
+    }
+    .window {
+      width: 94vw;
+      border-radius: 12px;
+    }
+    .content {
+      padding: 14px 14px 10px;
+    }
+    .content h3 {
+      font-size: 15.5px;
+    }
+    .bar-shell {
+      height: 34px;
+      gap: 2px;
+      padding: 3px 4px;
+    }
+    .bar-block {
+      height: 22px;
+    }
+    .bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .countdown {
+      font-size: 14px;
+    }
+    .romantic {
+      font-size: 12.5px;
+    }
+    .love-text {
+      font-size: 22px;
+      margin-top: 14px;
+      padding: 0 14px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="heart-top-right">❤</div>
+<div class="heart-bottom-left">❤</div>
+
+<div class="window">
+  <div class="titlebar">
+    <span>İyi ki Varsın Birtanem 💙</span>
+    <span>23.12.2025</span>
+  </div>
+  <div class="content">
+    <h3><span class="heart">♥</span> Kavuşmamız yükleniyor...</h3>
+    <div class="bar-shell" id="progressBar"></div>
+    <div class="bottom">
+      <div class="countdown" id="countdownText"></div>
+      <div class="romantic">Her <span class="heart">♥</span> gün biraz daha yakın...</div>
+    </div>
+    <div class="love-text">Seni Çok Seviyorum Canım Sevgilim 💖</div>
+  </div>
+</div>
+
+<script>
+  const startDate = new Date("2025-08-20T00:00:00+03:00");
+  const endDate   = new Date("2025-12-23T21:00:00+03:00");
+  const dayMs = 1000 * 60 * 60 * 24;
+
+  const start0 = new Date(startDate); start0.setHours(0,0,0,0);
+  const end0 = new Date(endDate);     end0.setHours(0,0,0,0);
+  const totalDays = Math.floor((end0 - start0) / dayMs) + 1;
+
+  const bar = document.getElementById("progressBar");
+  const countdownText = document.getElementById("countdownText");
+
+  bar.style.gridTemplateColumns = `repeat(${totalDays}, 1fr)`;
+
+  for (let i = 0; i < totalDays; i++) {
+    const block = document.createElement("div");
+    block.className = "bar-block";
+    bar.appendChild(block);
+  }
+
+  function update() {
+    const now = new Date();
+    const istNow = new Date(now.toLocaleString("en-US", { timeZone: "Europe/Istanbul" }));
+    istNow.setHours(0,0,0,0);
+
+    let passedDays;
+    if (istNow < start0) passedDays = 0;
+    else if (istNow > end0) passedDays = totalDays;
+    else passedDays = Math.floor((istNow - start0) / dayMs) + 1;
+
+    document.querySelectorAll(".bar-block").forEach((b, i) => {
+      b.classList.toggle("filled", i < passedDays);
+    });
+
+    const diff = endDate - now;
+    if (diff <= 0) {
+      countdownText.textContent = "💙 Artık kavuşma vakti 💙";
+    } else {
+      const d = Math.floor(diff / dayMs);
+      const h = Math.floor((diff / (1000*60*60)) % 24);
+      const m = Math.floor((diff / (1000*60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      countdownText.textContent =
+        `23.12.2025, 21:00 (İstanbul) - ${d} gün ${h} saat ${m} dk ${s} sn kaldı`;
+    }
+  }
+  update();
+  setInterval(update, 1000); // her saniye güncelle
+</script>
+
+</body>
+</html>
